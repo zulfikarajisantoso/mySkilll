@@ -1,0 +1,2 @@
+# audio_tools.py --anchor IDX=SECONDS (clause index from script.txt split; found by listening to pause structure)
+--anchor 9=30.36 --anchor 11=37.17 --anchor 14=45.84 --anchor 21=62.21 --anchor 25=71.44 --anchor 28=82.15 --anchor 30=85.97 --anchor 32=93.8
