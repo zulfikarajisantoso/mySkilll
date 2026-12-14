@@ -15,7 +15,7 @@ Batas tugas: naskah dan suara milik pengguna. Jangan menulis ulang naskah, membu
 3. **Proyek.** `cp -r <skill>/engine/template <proyek>`, taruh voice di `<proyek>/audio/`, set `"voice"` di project.json, ubah `title`, lalu `python <skill>/engine/tools/naskah.py <proyek> naskah.txt`.
 4. **Timing.** Di dalam folder proyek: `python <skill>/engine/tools/align.py`. Kalau model whisper tidak bisa diunduh, timing diperkirakan dari jeda suara: sampaikan ke pengguna bahwa caption bisa sedikit meleset.
 5. **Storyboard.** Baca `references/visual.md`. Untuk tiap baris tentukan: apa yang terlihat, apa yang bergerak, label apa. Pahami mekanismenya dengan benar dulu (cari referensi bila ragu).
-6. **scene.js.** Tulis ulang. Contoh remote di template adalah pola yang dipakai; helper ada di `engine/web/mekanisme.js`, properti lama di `references/api.md`.
-7. **Cek gambar.** `python <skill>/engine/tools/render.py <proyek> --stills 1,5,9` (satu titik per baris). Lihat hasilnya dan perbaiki sampai mekanismenya terbaca tanpa suara.
+6. **scene.js.** Tulis ulang. Contoh remote di template adalah pola yang dipakai; helper ada di `engine/web/mekanisme.js`, properti lama di `references/api.md`. Pastikan hook 0–2 detik menampilkan hasil kerja lebih dulu, variasi visual muncul tiap 2–4 detik, dan mekanisme internal memakai cutaway/penampang.
+7. **Cek gambar.** `python <skill>/engine/tools/render.py <proyek> --stills 1,5,9` (satu titik per baris). Lihat hasilnya dan perbaiki sampai mekanismenya terbaca tanpa suara. Pastikan benda tidak diam terlalu lama, penampang memperlihatkan hubungan antarbagian, dan visual tetap terbaca di layar ponsel.
 8. **Render.** `python <skill>/engine/tools/render.py <proyek> --resume`, ulangi sampai path MP4 tercetak. Di mesin tanpa GPU tambahkan `GL=swiftshader`.
 9. **Serahkan** MP4.

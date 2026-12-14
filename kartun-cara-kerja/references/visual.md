@@ -6,6 +6,9 @@ Ikuti naskah pengguna; pola ini hanya untuk memilih visual tiap baris.
 
 ## Aturan
 - Satu baris = satu ide = satu shot. Gerak dimulai saat barisnya diucapkan (`M.sejak`), jangan memakai detik tetap.
+- Hook 0–2 detik: tampilkan benda besar hampir memenuhi layar dan hasil kerjanya lebih dulu (mis. TV menyala, lift membuka, air keluar). Judul atau pertanyaan pendek menyusul; jangan buka dengan benda diam.
+- Ganti bahasa visual tiap 2–4 detik: cut ke detail, zoom lalu settle, top-down jalur, potongan melintang, X-ray, diagram panah, atau kembali ke benda utuh. Jangan memakai dua shot berurutan dengan komposisi dan gerak kamera sama.
+- Untuk bagian internal, wajib gunakan cutaway/penampang: casing atau dinding depan disembunyikan/di-`ghost(.25)` agar komponen dan hubungan antarbagian terlihat. `explode` boleh dipakai sebagai pelengkap, bukan pengganti penampang.
 - Warna per subsistem, konsisten sepanjang video: sumber daya kuning, kontrol hitam/hijau, penggerak biru, sinyal merah.
 - Maksimal 3 label sekaligus. Label di y 300–1350; y 1430–1630 untuk caption.
 - Bagian yang dibahas di tengah layar dan besar; yang lain di-`ghost(.25)`.
