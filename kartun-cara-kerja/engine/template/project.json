@@ -1,0 +1,19 @@
+{
+  "title": "Cara Kerja Remote TV",
+  "language": "id",
+  "fps": 30,
+  "voice": "audio/voice.wav",
+  "music": null,
+  "watermark": "",
+  "captions": true,
+  "captionStyle": { "maxWords": 2, "size": 92, "y": 1530 },
+  "characters": {},
+  "lines": [
+    { "speaker": "narator", "text": "Pernah mikir, gimana remote bisa ganti channel TV?" },
+    { "speaker": "narator", "text": "Di dalamnya ada papan sirkuit, baterai, dan lampu kecil." },
+    { "speaker": "narator", "text": "Saat tombol ditekan, rangkaian listrik di bawahnya tersambung." },
+    { "speaker": "narator", "text": "Chip membaca tombol itu lalu membuat kode khusus." },
+    { "speaker": "narator", "text": "Lampu inframerah mengedipkan kode itu dengan sangat cepat." },
+    { "speaker": "narator", "text": "Sensor di TV menangkapnya, dan channel pun berganti." }
+  ]
+}
