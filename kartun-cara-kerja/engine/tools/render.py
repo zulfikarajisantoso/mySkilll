@@ -78,6 +78,17 @@ def main():
     with sync_playwright() as p:
         b, pg = open_page(p, url)
         dur, fps = pg.evaluate('window.__duration'), pg.evaluate('window.__fps')
+        if '--cek' in sys.argv:  # one still per scene entry + automatic framing/label report
+            ts = pg.evaluate('window.__titikCek') or []
+            os.makedirs(os.path.join(proj, 'stills'), exist_ok=True); bad = 0
+            for i, t in enumerate(ts):
+                pg.evaluate(f'window.__frame({t})'); rep = pg.evaluate('window.__lapor')
+                open(os.path.join(proj, 'stills', f'cek_{i:02d}.jpg'), 'wb').write(base64.b64decode(pg.evaluate(GRAB % (w, h))))
+                bad += bool(rep['masalah']); print(f"[{i:02d}] t={t:5.2f} baris {rep['baris']}: " + ('OK' if not rep['masalah'] else '; '.join(rep['masalah'])))
+            for m in pg.evaluate('window.__peringatan || []'): print('PERINGATAN:', m); bad += 1
+            sd = os.path.join(proj, 'stills')
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '1', '-i', sd + '/cek_%02d.jpg', '-vf', f'scale=270:480,tile=6x{max(1, -(-len(ts) // 6))}', '-frames:v', '1', sd + '/cek_sheet.jpg'])
+            print('lembar: stills/cek_sheet.jpg ·', 'ADA MASALAH, perbaiki scene.js' if bad else 'semua OK'); b.close(); return
         if '--stills' in sys.argv:
             ts = [float(x) for x in sys.argv[sys.argv.index('--stills') + 1].split(',')]
             os.makedirs(os.path.join(proj, 'stills'), exist_ok=True)
